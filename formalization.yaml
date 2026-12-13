@@ -1,0 +1,133 @@
+version: "v0.4"
+result_origin: original
+
+project:
+  name: "Finite images and radicals on the rational rank-two slice"
+  description: >-
+    Let F be a primitive squarefree integral binary form of degree m ≥ 2.
+    Supply a complete normalized splitting over a number field K. At an
+    integral pair x with F(x) nonzero, the difference between the log radical of |F(x)| and
+    the degree-normalized sum M of clipped local contacts lies
+    between zero and D = log |Δ_K|. Each term before normalization is
+    the log of a maximum image size between cyclic modules over a local
+    discrete valuation ring. Outside the discriminant a nonempty list with nonzero evaluations
+    recovers log p exactly when every place above p sees a positive contact.
+    For coprime coordinates let g be the Plücker height of the plane of
+    evaluation-normalized rows and h_L the maximum projective row height.
+    For m ≥ 3 we prove h(x) ≤ g + 3h_L + 2 log 2. For every m ≥ 2 and
+    η > 0 we prove g ≤ (1 + η)M + C(m,η)(1 + h_L + D) with an explicit
+    integer majorant for the Granville multiplier. Over the Gaussian field,
+    omitting X + iY from XY(X² + Y²) at (a,1) for positive even a leaves
+    log rad(a) + ½ log rad(a² + 1), with unbounded deficit relative to
+    the radical of the full value.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Finite images and radicals on the rational rank-two slice"
+    type: original-proof
+    relationship: other
+    authors: ["Sigurd Høystad"]
+    note: >-
+      This development presents the rank-two bridge and omitted-conjugate
+      calculation using two proved inputs listed below. Novelty and priority
+      in the broader Diophantine literature are unknown.
+  - title: "ABC allows us to count squarefrees"
+    authors: ["Andrew Granville"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1155/S1073792898000592"
+    location: "International Mathematics Research Notices, 1998, issue 19, pp. 991–1009"
+    note: "Background on polynomial values and binary forms under abc."
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: "The all-height inequality effective_granville_additive supplies the radical estimate."
+  - id: "https://github.com/saasom/heights-from-finite-images/tree/9db52e082a81acf1f6d16e511d6d8b69772f2834"
+    relationship: builds-on
+    note: "The cyclic case of dvr_maximum_image evaluates the maximum local image."
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11G50", "11J25", "11N32"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT 6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Gemini Neon and GPT 6.3 Astra (via ChatGPT and OpenAI Codex) assisted with
+    mathematical exploration, Lean proofs, documentation and verification
+    under Sigurd Høystad’s direction.
+
+status:
+  scope: >-
+    Rational points on the full rank-two frame with a supplied normalized
+    splitting. The one-dimensional cut has height zero. The negative example
+    applies to quadratic fields equipped with a square root of minus one.
+    No extension to arbitrary number-field points or general tangent bound
+    is claimed. Twelve private specifications occur only in the Mathlib-only
+    comparison fixture. The solution does not import them.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "RankTwoFiniteImages.rank2_finite_image_radical_comparison"
+      file: "RankTwoFiniteImages/Radical.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.rank2_intrinsic_finite_image_inequality"
+      file: "RankTwoFiniteImages/Descent.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.gaussian_sublist_exact_formula"
+      file: "RankTwoFiniteImages/Gaussian.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.gaussian_sublist_unbounded_deficit"
+      file: "RankTwoFiniteImages/Gaussian.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.actual_maximum"
+      file: "RankTwoFiniteImages/Module.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.denominator_kernel"
+      file: "RankTwoFiniteImages/Module.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.recovery_iff"
+      file: "RankTwoFiniteImages/Boundary.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.inverse_three"
+      file: "RankTwoFiniteImages/Inversion.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.coefficient_bound"
+      file: "RankTwoFiniteImages/Coefficients.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.present_source"
+      file: "RankTwoFiniteImages/Module.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.gaussian_split"
+      file: "RankTwoFiniteImages/Gaussian.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "RankTwoFiniteImages.normalized_sum"
+      file: "RankTwoFiniteImages/Gauss.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Agent review of statements, definitions, dependencies, proof account,
+    literature context and metadata. No peer review or comprehensive search
+    for priority is claimed.

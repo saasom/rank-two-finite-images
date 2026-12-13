@@ -1,0 +1,23 @@
+{
+  "challenge_module": "RankTwoFiniteImages.Challenge",
+  "solution_module": "RankTwoFiniteImages.Solution",
+  "theorem_names": [
+    "RankTwoFiniteImages.rank2_finite_image_radical_comparison",
+    "RankTwoFiniteImages.rank2_intrinsic_finite_image_inequality",
+    "RankTwoFiniteImages.gaussian_sublist_exact_formula",
+    "RankTwoFiniteImages.gaussian_sublist_unbounded_deficit",
+    "RankTwoFiniteImages.actual_maximum",
+    "RankTwoFiniteImages.denominator_kernel",
+    "RankTwoFiniteImages.recovery_iff",
+    "RankTwoFiniteImages.inverse_three",
+    "RankTwoFiniteImages.coefficient_bound",
+    "RankTwoFiniteImages.present_source",
+    "RankTwoFiniteImages.gaussian_split",
+    "RankTwoFiniteImages.normalized_sum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
