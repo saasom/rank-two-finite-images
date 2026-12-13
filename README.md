@@ -1,6 +1,18 @@
 # Finite images and radicals in rank two
 
-How much of the radical of a binary form can a family of finite modules detect? For a complete normalized splitting of a primitive squarefree form, the loss in logarithmic units is at most the log discriminant of the field. Removing just one conjugate can make the loss unbounded, even over $\mathbb Q(i)$. The comparison also converts an effective radical inequality into a bound for the height of a plane.
+Can one replace the log radical of a binary form by the sizes of finite module images in an effective Diophantine height inequality? For a complete normalized splitting, the largest images over the local discrete valuation rings recover every unramified prime contribution exactly. The remaining loss is bounded by the log discriminant. This lets us bound the Plücker height of the evaluation-normalized plane in terms of finite images with an explicit error depending on the field and rows.
+
+Completeness matters. Over $\mathbb Q(i)$, dropping a single conjugate loses half the log radical of $a^2+1$ along a family of rational points. That loss is unbounded with the field fixed. The Gaussian proof uses Mathlib and the local development with no OAI imports.
+
+## Five compared results
+
+The [Lean statements](RankTwoFiniteImages/Challenge.lean) and [Comparator configuration](comparator.json) select the following theorems in `RankTwoFiniteImages`.
+
+1. [`rank2_finite_image_radical_comparison`](RankTwoFiniteImages/Radical.lean) bounds the loss for a complete splitting.
+2. [`rank2_intrinsic_finite_image_inequality`](RankTwoFiniteImages/Descent.lean) proves (I) for reduced rational points.
+3. [`actual_maximum`](RankTwoFiniteImages/Module.lean) identifies each local term with the log of an attained maximum image size.
+4. [`gaussian_sublist_exact_formula`](RankTwoFiniteImages/Gaussian.lean) computes the cost after one conjugate is omitted.
+5. [`gaussian_sublist_unbounded_deficit`](RankTwoFiniteImages/Gaussian.lean) shows that no field-dependent additive error can repair this comparison for arbitrary sublists.
 
 ## Input and normalization
 
@@ -14,33 +26,37 @@ u_{iv}=\log\|L_i\|_v-\log|L_i(x)|_v,\qquad
 \min\{\max_i u_{iv},e_v f_v\log p\}.
 $$
 
-The norm is the sup norm. For a retained sublist we use the same prime support of the full value. The [comparison statements](RankTwoFiniteImages/Challenge.lean) give the precise scope of the twelve theorems below.
+The norm is the sup norm. For a retained sublist we use the same prime support of the full value.
 
-## 1. Local images and the radical
+## Why a maximum of local images detects the radical
+
+At each $v\mid p$, take $R$ to be the localization of the ring of integers at $v$ with maximal ideal $\mathfrak m$. Put $\ell=(\max_i u_{iv})/(f_v\log p)$. The contacts are nonnegative integral multiples of $f_v\log p$, so the floor in `localLength` loses nothing. The [local image theorem](RankTwoFiniteImages/Module.lean) identifies the clipped term with
+
+$$
+\log\max_{\phi}\#\operatorname{im}\phi,\qquad
+\phi:R/\mathfrak m^\ell\longrightarrow R/\mathfrak m^{e_v}
+\quad R\text{-linear}.
+$$
+
+The [cyclic case of the DVR image theorem](https://github.com/saasom/heights-from-finite-images/blob/9db52e082a81acf1f6d16e511d6d8b69772f2834/FiniteImages/Local.lean) gives attainment. For coprime $a,q$, the source also has a lattice description. Send $y\in\mathcal O_K^2$ to $ay_2-qy_1$ modulo the prime power and localize. Bézout gives surjectivity. The kernel consists exactly of vectors with every $L_i(y)/L_i(x)$ integral at $v$.
+
+For the complete list, [multiplicativity of the Gauss norm](RankTwoFiniteImages/Gauss.lean) and primitivity give $\sum_i u_{iv}/(e_v f_v)=\operatorname{ord}_p(n)\log p$. Thus every place above a divisor prime has a positive contact. At an unramified prime, $e_v=1$, so one such contact already fills the target. Summing the caps over $v\mid p$ and dividing by $d$ gives $\log p$. At a ramified prime the loss is at most $\log p$, and each such prime divides $\Delta_K$. Consequently [the global comparison](RankTwoFiniteImages/Radical.lean) gives, even without coprimality,
 
 $$
 0\le N_F-\mathcal M(x)\le D.
 $$
 
-* [`normalized_sum`](RankTwoFiniteImages/Gauss.lean) proves $\sum_i u_{iv}/(e_v f_v)=\operatorname{ord}_p(n)\log p$ by multiplicativity of the Gauss norm and primitivity. All contacts are nonnegative. They vanish off the prime support of $n$.
-* [`actual_maximum`](RankTwoFiniteImages/Module.lean) identifies each clipped term with the log of the largest image cardinality among linear maps $R/\mathfrak m^\ell\to R/\mathfrak m^{e_v}$. Here $R$ is the localization of the ring of integers at $v$, $\mathfrak m$ its maximal ideal and $\ell=\max_i u_{iv}/(f_v\log p)$. Discreteness makes the floor in `localLength` exact. Applying [`FiniteImages.dvr_maximum_image`](https://github.com/saasom/heights-from-finite-images/blob/9db52e082a81acf1f6d16e511d6d8b69772f2834/FiniteImages/Local.lean) with one cyclic block gives attainment.
-* For coprime $a,q$, `denominator_kernel` and `present_source` in the same module identify the source. The map from $\mathcal O_K^2$ takes $y$ to $ay_2-qy_1$ modulo the prime power, followed by localization. Bézout gives surjectivity. The kernel consists exactly of vectors with every $L_i(y)/L_i(x)$ integral at $v$.
-* [`recovery_iff`](RankTwoFiniteImages/Boundary.lean) applies to any nonempty list with nonzero evaluations. For $p\nmid\Delta_K$, the sum of clipped terms above $p$ divided by $d$ equals $\log p$ exactly when every place above $p$ has a positive contact. There a single positive contact reaches the cap. Distinct rows may collide.
-* [`rank2_finite_image_radical_comparison`](RankTwoFiniteImages/Radical.lean) sums the bounds for a complete splitting. The product formula makes the normalized sum of caps equal to $\log p$. Only primes dividing the discriminant can lose anything. This comparison needs no coprimality.
-
-## 2. Recovering the point from two minors
+## From the radical to the intrinsic inequality (I)
 
 Assume $a,q$ are coprime. Put $h(x)=\log\max(|a|,|q|)$, let $h_L$ be the largest absolute logarithmic projective row height, and let $g$ be the Plücker height of the column plane of the matrix with rows $L_i/L_i(x)$. Heights sum local log sup norms with real and complex multiplicities one and two, then divide by $d$.
 
-[Clearing denominators](RankTwoFiniteImages/Plucker.lean) gives coordinates $\det(L_i,L_j)\prod_{k\ne i,j}L_k(x)$ for $i\ne j$ and the bound $g\le(m-2)h(x)+mh_L+(m-1)\log 2$. Conversely, for $m\ge3$, [`inverse_three`](RankTwoFiniteImages/Inversion.lean) proves
+[Clearing denominators](RankTwoFiniteImages/Plucker.lean) gives coordinates $\det(L_i,L_j)\prod_{k\ne i,j}L_k(x)$ for $i\ne j$ and the bound $g\le(m-2)h(x)+mh_L+(m-1)\log 2$. Conversely, for $m\ge3$, [the inversion argument](RankTwoFiniteImages/Inversion.lean) proves
 
 $$
 h(x)\le g+3h_L+2\log 2.
 $$
 
 Cramer's rule recovers a common nonzero multiple of both input coordinates from two minors sharing a row. Each local bound uses those same three rows and two triangle factors. The product formula removes the common scalar. With just two rows, $g=0$.
-
-## 3. The intrinsic inequality (I)
 
 For every real $\eta>0$, [`rank2_intrinsic_finite_image_inequality`](RankTwoFiniteImages/Descent.lean) proves unconditionally on the stated domain
 
@@ -54,15 +70,15 @@ $$
 C(m,\eta)=(1+\eta)\bigl(8+2m+m(1+2m)T\bigr).
 $$
 
-For $m\ge3$, [`coefficient_bound`](RankTwoFiniteImages/Coefficients.lean) combines the archimedean coefficient sum estimate and finite Gauss norms to give $A=1+\log\sum_j|f_j|\le 1+m(h_L+\log 2)$. The imported [`EffectiveGranville.effective_granville_additive`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/Solution.lean) gives $(m-2-\varepsilon)h(x)<N_F+m A R$ at every height. Here $R$ is its [Granville cutoff](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveGranville/Statement.lean) at the same parameters. The lemma `cutoff_bound` propagates $\exp(1)<3$ through the ceilings to prove $R\le T$. After rounding the reciprocal tolerance the majorant uses only natural-number arithmetic. Its size makes numerical evaluation impractical.
+For $m\ge3$, [the coefficient estimate](RankTwoFiniteImages/Coefficients.lean) combines the archimedean coefficient sum estimate and finite Gauss norms to give $A=1+\log\sum_j|f_j|\le 1+m(h_L+\log 2)$. The imported [`EffectiveGranville.effective_granville_additive`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/Solution.lean) gives $(m-2-\varepsilon)h(x)<N_F+m A R$ at every height. Here $R$ is its [Granville cutoff](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveGranville/Statement.lean) at the same parameters. The lemma `cutoff_bound` propagates $\exp(1)<3$ through the ceilings to prove $R\le T$. After rounding the reciprocal tolerance the majorant uses only natural-number arithmetic. Its size makes numerical evaluation impractical.
 
-The proof uses the coefficient-five corollary `plucker_inverse` of the sharper inversion to absorb $\varepsilon h(x)$ into the bound for $g$. The two-row case follows separately from $g=0$. The descent uses the explicit clipped sum. Its interpretation as maximum images is proved separately in [Module](RankTwoFiniteImages/Module.lean). The Granville proof transitively uses OAI modules. No conjectural inequality is assumed.
+Substitute $N_F\le\mathcal M(x)+D$ into the radical bound. The proof uses the coefficient-five corollary of the sharper inversion to absorb $\varepsilon h(x)$ into the bound for $g$. The two-row case follows separately from $g=0$. The descent uses the explicit clipped sum. Its interpretation as maximum images is proved separately in [Module](RankTwoFiniteImages/Module.lean). The Granville proof transitively uses OAI modules. No conjectural inequality is assumed.
 
-## 4. Omitting a Gaussian conjugate
+## Omitting a Gaussian conjugate
 
 For $XY(X^2+Y^2)$ at $(a,1)$ with $a$ positive and even, keep $X,Y,X-iY$ and omit $X+iY$. [Gaussian](RankTwoFiniteImages/Gaussian.lean) works over any quadratic number field with $i^2=-1$ and imports no OAI or effective Granville or Roth modules.
 
-For a prime $p\mid a^2+1$, `gaussian_split` proves that $p$ is odd and has two places of local degree one. Exactly one sees $a-i$ vanish modulo the prime. Indeed, with $b=a\bmod p$, the product formula bounds the weight on each sign by $\log(b^2+1)<2\log p$. These weights are integral multiples of $\log p$ and sum to $2\log p$. The primes of $a$ contribute in full. Thus `gaussian_sublist_exact_formula` gives
+For a prime $p\mid a^2+1$, the local calculation shows that $p$ is odd and has two places of local degree one. Exactly one sees $a-i$ vanish modulo the prime. Indeed, with $b=a\bmod p$, the product formula bounds the weight on each sign by $\log(b^2+1)<2\log p$. These weights are integral multiples of $\log p$ and sum to $2\log p$. The primes of $a$ contribute in full. Thus `gaussian_sublist_exact_formula` gives
 
 $$
 \mathcal M_{\rm kept}(a,1)=\log\operatorname{rad}(a)+\tfrac12\log\operatorname{rad}(a^2+1).
@@ -82,7 +98,7 @@ lake --wfail build
 lake comparator
 ```
 
-The last command needs Lake's supported sandbox environment. The default build runs the [local audit](RankTwoFiniteImagesAudit.lean), which checks the theorem bodies and permitted axioms. [Comparator](comparator.json) checks the twelve theorem statements in separate environments. The Mathlib-only challenge contains twelve private specifications for its theorem wrappers. They are absent from the solution. Import [`RankTwoFiniteImages.Solution`](RankTwoFiniteImages/Solution.lean) for the proofs. The module prefix avoids clashes with the Granville package.
+The last command needs Lake's supported sandbox environment. The default build runs the [local audit](RankTwoFiniteImagesAudit.lean), which checks the theorem bodies and permitted axioms. [Comparator](comparator.json) checks the five theorem statements in separate environments. The Mathlib-only challenge contains five private specifications for its theorem wrappers. They are absent from the solution. Import [`RankTwoFiniteImages.Solution`](RankTwoFiniteImages/Solution.lean) for the proofs. The module prefix avoids clashes with the Granville package.
 
 **Author and responsible maintainer** — Sigurd Høystad. [Apache-2.0](LICENSE).
 

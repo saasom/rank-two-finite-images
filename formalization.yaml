@@ -4,22 +4,22 @@ result_origin: original
 project:
   name: "Finite images and radicals on the rational rank-two slice"
   description: >-
-    Let F be a primitive squarefree integral binary form of degree m ≥ 2.
-    Supply a complete normalized splitting over a number field K. At an
-    integral pair x with F(x) nonzero, the difference between the log radical of |F(x)| and
-    the degree-normalized sum M of clipped local contacts lies
-    between zero and D = log |Δ_K|. Each term before normalization is
-    the log of a maximum image size between cyclic modules over a local
-    discrete valuation ring. Outside the discriminant a nonempty list with nonzero evaluations
-    recovers log p exactly when every place above p sees a positive contact.
-    For coprime coordinates let g be the Plücker height of the plane of
-    evaluation-normalized rows and h_L the maximum projective row height.
-    For m ≥ 3 we prove h(x) ≤ g + 3h_L + 2 log 2. For every m ≥ 2 and
-    η > 0 we prove g ≤ (1 + η)M + C(m,η)(1 + h_L + D) with an explicit
-    integer majorant for the Granville multiplier. Over the Gaussian field,
-    omitting X + iY from XY(X² + Y²) at (a,1) for positive even a leaves
-    log rad(a) + ½ log rad(a² + 1), with unbounded deficit relative to
-    the radical of the full value.
+    Can finite module images replace the radical of a binary form in a
+    Diophantine height bound? Let F be a primitive squarefree integral
+    binary form of degree m ≥ 2 with a complete normalized splitting over
+    a number field K. At an integral pair x with F(x) ≠ 0, let M be the
+    degree-normalized sum of log maximum image sizes of cyclic modules
+    over the local discrete valuation rings above primes dividing F(x).
+    Each maximum is attained. The full list of factors recovers log p
+    at every unramified divisor prime, giving
+    0 ≤ log rad(|F(x)|) − M ≤ D = log |Δ_K|.
+    For coprime coordinates this comparison transfers an effective radical
+    bound to the Plücker height g of the evaluation-normalized plane.
+    For every η > 0 we get g ≤ (1 + η)M + C(m,η)(1 + h_L + D), with
+    explicit C and maximum projective row height h_L. Over ℚ(i), omitting
+    X + iY from XY(X² + Y²) at (a,1) for positive even a leaves exactly
+    log rad(a) + ½ log rad(a² + 1). The loss against the full log radical
+    is unbounded even in this fixed field.
   authors: ["Sigurd Høystad"]
   responsible_maintainers: ["Sigurd Høystad"]
   license: "Apache-2.0"
@@ -66,12 +66,15 @@ automation:
 
 status:
   scope: >-
-    Rational points on the full rank-two frame with a supplied normalized
-    splitting. The one-dimensional cut has height zero. The negative example
-    applies to quadratic fields equipped with a square root of minus one.
-    No extension to arbitrary number-field points or general tangent bound
-    is claimed. Twelve private specifications occur only in the Mathlib-only
-    comparison fixture. The solution does not import them.
+    The radical comparison allows any integral pair with nonzero value
+    and a supplied complete normalized splitting. Inequality (I) requires
+    coprime coordinates. The local maximum holds for any nonempty list
+    with nonzero evaluations. The exact Gaussian formula and unbounded
+    deficit concern one omitted conjugate in a quadratic field containing i.
+    This rules out a uniform discriminant bound for arbitrary sublists.
+    No extension of (I) to arbitrary number-field points or general tangent
+    bound is claimed. Only the Mathlib comparison fixture uses the five
+    private specifications. The solution imports none of them.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -84,44 +87,16 @@ status:
       file: "RankTwoFiniteImages/Descent.lean"
       comparator_config: "comparator.json"
       sorry_count: 0
+    - declaration: "RankTwoFiniteImages.actual_maximum"
+      file: "RankTwoFiniteImages/Module.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
     - declaration: "RankTwoFiniteImages.gaussian_sublist_exact_formula"
       file: "RankTwoFiniteImages/Gaussian.lean"
       comparator_config: "comparator.json"
       sorry_count: 0
     - declaration: "RankTwoFiniteImages.gaussian_sublist_unbounded_deficit"
       file: "RankTwoFiniteImages/Gaussian.lean"
-      comparator_config: "comparator.json"
-      sorry_count: 0
-    - declaration: "RankTwoFiniteImages.actual_maximum"
-      file: "RankTwoFiniteImages/Module.lean"
-      comparator_config: "comparator.json"
-      sorry_count: 0
-    - declaration: "RankTwoFiniteImages.denominator_kernel"
-      file: "RankTwoFiniteImages/Module.lean"
-      comparator_config: "comparator.json"
-      sorry_count: 0
-    - declaration: "RankTwoFiniteImages.recovery_iff"
-      file: "RankTwoFiniteImages/Boundary.lean"
-      comparator_config: "comparator.json"
-      sorry_count: 0
-    - declaration: "RankTwoFiniteImages.inverse_three"
-      file: "RankTwoFiniteImages/Inversion.lean"
-      comparator_config: "comparator.json"
-      sorry_count: 0
-    - declaration: "RankTwoFiniteImages.coefficient_bound"
-      file: "RankTwoFiniteImages/Coefficients.lean"
-      comparator_config: "comparator.json"
-      sorry_count: 0
-    - declaration: "RankTwoFiniteImages.present_source"
-      file: "RankTwoFiniteImages/Module.lean"
-      comparator_config: "comparator.json"
-      sorry_count: 0
-    - declaration: "RankTwoFiniteImages.gaussian_split"
-      file: "RankTwoFiniteImages/Gaussian.lean"
-      comparator_config: "comparator.json"
-      sorry_count: 0
-    - declaration: "RankTwoFiniteImages.normalized_sum"
-      file: "RankTwoFiniteImages/Gauss.lean"
       comparator_config: "comparator.json"
       sorry_count: 0
 
