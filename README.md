@@ -70,9 +70,62 @@ $$
 C(m,\eta)=(1+\eta)\bigl(8+2m+m(1+2m)T\bigr).
 $$
 
-For $m\ge3$, [the coefficient estimate](RankTwoFiniteImages/Coefficients.lean) combines the archimedean coefficient sum estimate and finite Gauss norms to give $A=1+\log\sum_j|f_j|\le 1+m(h_L+\log 2)$. The imported [`EffectiveGranville.effective_granville_additive`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/Solution.lean) gives $(m-2-\varepsilon)h(x)<N_F+m A R$ at every height. Here $R$ is its [Granville cutoff](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveGranville/Statement.lean) at the same parameters. The lemma `cutoff_bound` propagates $\exp(1)<3$ through the ceilings to prove $R\le T$. After rounding the reciprocal tolerance the majorant uses only natural-number arithmetic. Its size makes numerical evaluation impractical.
+For $m\ge3$, [the coefficient estimate](RankTwoFiniteImages/Coefficients.lean) combines the archimedean coefficient sum estimate and finite Gauss norms to give $A=1+\log\sum_j|f_j|\le 1+m(h_L+\log 2)$. The imported [`EffectiveGranville.effective_granville_additive`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/Solution.lean#L23-L31) gives $(m-2-\varepsilon)h(x)<N_F+m A R$ at every height. Here $R$ is its [Granville cutoff](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveGranville/Statement.lean) at the same parameters. The lemma `cutoff_bound` propagates $\exp(1)<3$ through the ceilings to prove $R\le T$. After rounding the reciprocal tolerance the majorant uses only natural-number arithmetic. Its size makes numerical evaluation impractical.
 
-Substitute $N_F\le\mathcal M(x)+D$ into the radical bound. The proof uses the coefficient-five corollary of the sharper inversion to absorb $\varepsilon h(x)$ into the bound for $g$. The two-row case follows separately from $g=0$. The descent uses the explicit clipped sum. Its interpretation as maximum images is proved separately in [Module](RankTwoFiniteImages/Module.lean). The Granville proof transitively uses OAI modules. No conjectural inequality is assumed.
+Substitute $N_F\le\mathcal M(x)+D$ into the radical bound. The proof uses the coefficient-five corollary of the sharper inversion to absorb $\varepsilon h(x)$ into the bound for $g$. The two-row case follows separately from $g=0$. The descent uses the explicit clipped sum. Its interpretation as maximum images is proved separately in [Module](RankTwoFiniteImages/Module.lean).
+
+## The cubic over the rationals gives effective abc
+
+Take coprime positive integers $a,b$ and set $q=b$. Work over $K=\mathbb Q$ (field degree $d=1$) with form degree $m=3$, scalar $1$ and rows $X,Y,X+Y$ in that order. In the [Lean definitions](RankTwoFiniteImages/Defs.lean) this gives $L=((1,0),(0,1),(1,1))$ and $f(X)=X(X+1)$. The polynomial is primitive with distinct roots $0,-1$ and degree $m-1$. The row $Y$ contributes $1$ in the affine chart. Homogenization gives $F(X,Y)=XY(X+Y)$ on every integral pair. Each row has a coefficient equal to one and the three wedges in increasing index order are $1,1,-1$. Thus `Split` holds and $n=ab(a+b)>0$.
+
+The evaluations are $a,b,a+b$. Multiplying each wedge by the remaining evaluation gives the [cleared minors](RankTwoFiniteImages/Plucker.lean) in `Fin 3` order
+
+$$
+(\mathrm{minor}_{01},\mathrm{minor}_{02},\mathrm{minor}_{12})=(a+b,b,-a).
+$$
+
+Reversing a pair negates its minor and the diagonal is zero. At each finite place the maximum absolute value is one since the entries are integral and at least one of $a,b$ is a unit by [coprimality](RankTwoFiniteImages/Heights.lean#L81-L87). At the single real place the maximum is $a+b$. Its multiplicity and the degree divisor in `total` are both one, so `plane` gives $g=\log(a+b)$ exactly. Every row has sup norm one at every place, hence `rowHeight` gives $h_L=0$.
+
+Since $\Delta_{\mathbb Q}=1$, `disc` gives $D=0$. Write $r=\operatorname{rad}(n)=\prod_{p\mid n}p$, with each prime included once as in `Nat.primeFactors`. Now [`rank2_finite_image_radical_comparison`](RankTwoFiniteImages/Radical.lean#L66-L69) gives $0\le\log r-\mathcal M(a,b)\le0$. Thus `cost` is exactly $\log r$.
+
+For every real $\eta>0$, [inequality (I)](RankTwoFiniteImages/Descent.lean#L70-L86) becomes $\log(a+b)\le(1+\eta)\log r+C(3,\eta)$. Exponentiating gives
+
+$$
+a+b\le \exp(C(3,\eta))\,\operatorname{rad}(ab(a+b))^{1+\eta},
+\qquad C(3,\eta)=(1+\eta)(14+21T).
+$$
+
+Here $T$ is `tower 3 ⌈1/ε⌉₊` with $\varepsilon=\eta/(1+\eta)$.
+
+### Relation to the literature
+
+The classical **Masser–Oesterlé abc conjecture** ([Masser 1985, “Open problems”, ref. 50 in Waldschmidt](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/abcLahoreProceedings.pdf), [Oesterlé 1988, §I.3, Conjecture 3](https://www.numdam.org/item/SB_1987-1988__30__165_0/)) asks for $c\le K_\eta r^{1+\eta}$ with $c=a+b$ and $K_\eta$ independent of the triple. Inequality (I) gives the effective choice $K_\eta=\exp(C(3,\eta))$. The Lean definition [`constant`](RankTwoFiniteImages/Defs.lean#L70-L77) specifies its logarithm explicitly in a noncomputable section. For rational $\eta>0$ the ceiling is computable by integer arithmetic. The cubic calculation here is a corollary in prose of the two compared inequalities.
+
+In [Theorem 5 of his 1998 paper](https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf#page=4), Granville assumes abc to bound radicals for fixed squarefree binary forms, with a constant depending on the form and tolerance. In the remark immediately after the theorem he identifies $XY(X+Y)$ as the abc case.
+
+The unconditional estimates of Stewart and Yu give $\log c\ll_\delta r^{2/3+\delta}$ for every $\delta>0$ ([1991](https://doi.org/10.1007/BF01445201)) and $\log c\ll r^{1/3}(\log r)^3$ ([2001, Theorem 1](https://doi.org/10.1215/S0012-7094-01-10815-6)). These estimates bound $c$ exponentially in a power of $r$. The cubic gives a power bound for $c$ itself.
+
+### Where the effective bound enters
+
+The arithmetic input already implies effective abc before the finite-image comparison. The pinned revision of [`saasom/effective-granville-ridout-roth` at `c9639a711c8d4546fa6b61c793086f47a74edbe7`](https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7) is registered as [PALOMAR-2026-12-15-000053](https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000053) ([archived commit](https://github.com/PalomarArchive/saasom--effective-granville-ridout-roth--ce4c7635081c/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7)). Its [`Solution.lean`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/Solution.lean#L23-L31) proves `EffectiveGranville.effective_granville_additive` for primitive integral $f$ separable over $\mathbb Q$, of degree $m$ or $m-1$ with $m\ge2$, coprime integer coordinates, nonzero homogeneous value and $0<\varepsilon\le1$. The parameter called `d` there is our $m$. The point is rational even when a larger field is used to split the form.
+
+For this cubic $A=1+\log 2$. With $R$ equal to `granvilleCutoff 3 ⌈1/ε⌉₊` the imported theorem gives
+
+$$
+(1-\varepsilon)\log\max(a,b)<\log r+3(1+\log 2)R.
+$$
+
+Since $1/(1-\varepsilon)=1+\eta$ and $a+b\le2\max(a,b)$, this alone yields the multiplier $2\exp(3(1+\eta)(1+\log 2)R)$. The multiplier from (I) uses our [`cutoff_bound` and `absorb`](RankTwoFiniteImages/Descent.lean#L20-L68) to handle general rows and splitting fields.
+
+The proof uses the following results in the pinned dependency, starting in the `EffectiveGranville` namespace.
+
+1. [`EffectiveGranville/Charts.lean`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveGranville/Charts.lean#L148-L188) proves `Descent.granville_additive` from `GranvilleStrong`, using `granville_cutoff` above the threshold and nonnegativity of the log radical at or below it. [`EffectiveGranville/Main.lean`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveGranville/Main.lean#L30-L38) proves `Descent.strong`, discharging that hypothesis.
+2. The proof reduces a putative failure via [`normalized_of_ready`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveGranville/Reduction.lean#L38) and the [Bézout construction for the whole value](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveGranville/Factorization.lean#L242). [`contradict_labels` in `EffectiveGranville/Assembly.lean`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveGranville/Assembly.lean#L26) constructs certified probes at unbounded degrees and applies [`EffectiveRoth.impossible` in `EffectiveRoth/Bridge.lean`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/EffectiveRoth/Bridge.lean#L14-L23).
+3. That bridge applies [`probe_obstruction_of_networks`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/OAI/NumberTheory/EffectiveVojta/Obstruction/ObstructionOfNetworks.lean#L173) to [`PrimeTransport.networks_exist`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/OAI/NumberTheory/EffectiveVojta/Obstruction/NetworkExistence.lean#L178) in `OAI.NumberTheory.EffectiveVojta.Obstruction`. These are proved results [vendored from OpenAI Math](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/THIRD_PARTY_NOTICES.md). The recursive axiom check for the additive theorem gives only `propext`, `Classical.choice` and `Quot.sound`. No abc or Vojta conjecture is assumed.
+
+For comparison, [`openai/math` at `0a7d702ba7`](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L24-L59) separately proves `OAI.NumberTheory.ABC.Effective.effective_abc` and `explicit_abc_bound` with its own cutoff. That endpoint is absent from the vendored subset.
+
+This repository relies on the imported additive theorem for the arithmetic strength of (I). Our contributions are the localized DVR image interpretation, the radical comparison, the transfer to (I) and the following example with an omitted conjugate.
 
 ## Omitting a Gaussian conjugate
 
@@ -88,7 +141,7 @@ For any real $B$, take $a$ twice the product of the primes up to an integer $N>\
 
 ## Scope and verification
 
-This development concerns rational points on the full rank-two plane with a supplied splitting. It gives no extension to arbitrary number-field points or general tangent bound. [Granville's 1998 paper](https://doi.org/10.1155/S1073792898000592) supplies background on polynomial values and binary forms under abc. The two cited Lean developments supply proved inputs. The bridge and omitted-conjugate calculation are presented here. Novelty and priority in the broader Diophantine literature are unknown.
+This development concerns rational points on the full rank-two plane with a supplied splitting. It gives no extension to arbitrary number-field points or general tangent bound. Novelty and priority in the broader Diophantine literature are unknown.
 
 With the pinned Lean 4.35.0 toolchain, run
 
